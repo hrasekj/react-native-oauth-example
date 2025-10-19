@@ -2,6 +2,10 @@
   "name": "expo-example",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.6.3",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
