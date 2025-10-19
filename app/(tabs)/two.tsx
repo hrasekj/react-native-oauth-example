@@ -1,6 +1,6 @@
 import EditScreenInfo from '@/components/EditScreenInfo';
-import Text from '@/components/ui/text';
-import View from '@/components/ui/view';
+import { Text } from '@/components/ui/text';
+import { View } from '@/components/ui/view';
 
 export default function TabTwoScreen() {
   return (

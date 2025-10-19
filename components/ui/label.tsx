@@ -1,4 +1,5 @@
 import * as LabelPrimitive from '@rn-primitives/label';
+import type { RefAttributes } from 'react';
 import { Platform } from 'react-native';
 import { cn } from '@/lib/utils';
 
@@ -10,7 +11,7 @@ function Label({
   onPressOut,
   disabled,
   ...props
-}: LabelPrimitive.TextProps & React.RefAttributes<LabelPrimitive.TextRef>) {
+}: LabelPrimitive.TextProps & RefAttributes<LabelPrimitive.TextRef>) {
   return (
     <LabelPrimitive.Root
       className={cn(

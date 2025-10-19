@@ -1,4 +1,4 @@
-import * as React from 'react';
+import { useId, useRef } from 'react';
 import { Pressable, type TextInput, View } from 'react-native';
 import { SocialConnections } from '@/components/social-connections';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,10 @@ import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 
 export function SignInForm() {
-  const passwordInputRef = React.useRef<TextInput>(null);
+  const passwordInputRef = useRef<TextInput>(null);
+
+  const emailId = useId();
+  const passwordId = useId();
 
   function onEmailSubmitEditing() {
     passwordInputRef.current?.focus();
@@ -31,9 +34,9 @@ export function SignInForm() {
         <CardContent className="gap-6">
           <View className="gap-6">
             <View className="gap-1.5">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor={emailId}>Email</Label>
               <Input
-                id="email"
+                id={emailId}
                 placeholder="m@example.com"
                 keyboardType="email-address"
                 autoComplete="email"
@@ -45,7 +48,7 @@ export function SignInForm() {
             </View>
             <View className="gap-1.5">
               <View className="flex-row items-center">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor={passwordId}>Password</Label>
                 <Button
                   variant="link"
                   size="sm"
@@ -59,7 +62,7 @@ export function SignInForm() {
               </View>
               <Input
                 ref={passwordInputRef}
-                id="password"
+                id={passwordId}
                 secureTextEntry
                 returnKeyType="send"
                 onSubmitEditing={onSubmit}

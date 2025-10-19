@@ -1,13 +1,13 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Link, Tabs } from 'expo-router';
-import type React from 'react';
+import type { ComponentProps } from 'react';
 import { Pressable } from 'react-native';
 import { useClientOnlyValue } from '@/hooks/useClientOnlyValue';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { THEME } from '@/lib/theme';
 
 // You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: { name: React.ComponentProps<typeof FontAwesome>['name']; color: string }) {
+function TabBarIcon(props: { name: ComponentProps<typeof FontAwesome>['name']; color: string }) {
   return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
 }
 

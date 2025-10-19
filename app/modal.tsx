@@ -2,8 +2,8 @@ import { StatusBar } from 'expo-status-bar';
 import { Platform } from 'react-native';
 
 import EditScreenInfo from '@/components/EditScreenInfo';
-import Text from '@/components/ui/text';
-import View from '@/components/ui/view';
+import { Text } from '@/components/ui/text';
+import { View } from '@/components/ui/view';
 
 export default function ModalScreen() {
   return (

@@ -1,8 +1,7 @@
-import React from 'react';
 import { ExternalLink } from './ExternalLink';
-import Button from './ui/button';
-import Text from './ui/text';
-import View from './ui/view';
+import { Button } from './ui/button';
+import { Text } from './ui/text';
+import { View } from './ui/view';
 
 export default function EditScreenInfo({ path }: { path: string }) {
   return (

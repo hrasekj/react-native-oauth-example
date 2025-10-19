@@ -1,6 +1,6 @@
 import { Link, Stack } from 'expo-router';
-import Text from '@/components/ui/text';
-import View from '@/components/ui/view';
+import { Text } from '@/components/ui/text';
+import { View } from '@/components/ui/view';
 
 function NotFoundScreen() {
   return (
