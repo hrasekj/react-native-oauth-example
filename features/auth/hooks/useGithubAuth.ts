@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { AuthProvider } from '../domain/auth';
 import type { IAuthStrategyHook } from '../interfaces/auth-strategy-hook';
 import { authSessionStore } from '../stores/auth-session';
-import { fetchUserData } from '../user-cases/github/fetchUserData';
+import { getUserData } from '../user-cases/github/get-user-data';
 
 const discovery: DiscoveryDocument = {
   authorizationEndpoint: 'https://github.com/login/oauth/authorize',
@@ -51,7 +51,7 @@ export const useGithubAuth: IAuthStrategyHook = ({ config, setUser }) => {
 
           await authSessionStore.setAuthSession(session);
 
-          const user = await fetchUserData(session);
+          const user = await getUserData(session);
           setUser(user);
         } catch (error) {
           // FIXME: Use better logging

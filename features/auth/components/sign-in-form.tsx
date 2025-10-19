@@ -1,5 +1,5 @@
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { Pressable, type TextInput, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,16 +9,14 @@ import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { useAppContext } from '@/hooks/useAppContext';
 import { AuthProvider, type AuthStrategy } from '../domain/auth';
-import type { IUser } from '../domain/user';
 import { useGithubAuth } from '../hooks/useGithubAuth';
 import { SocialConnections } from './social-connections';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export function SignInForm() {
-  const config = useAppContext();
-  const [_, setUser] = useState<IUser | null>(null);
-  const { promptAuthAsync: githubAuthAsync } = useGithubAuth(config, setUser);
+  const { config, setUser } = useAppContext();
+  const { promptAuthAsync: githubAuthAsync } = useGithubAuth({ config, setUser });
 
   const passwordInputRef = useRef<TextInput>(null);
 

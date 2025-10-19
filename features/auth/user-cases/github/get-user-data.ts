@@ -1,6 +1,6 @@
-import type { IUser } from '../../interfaces/user-store';
+import type { IUser } from '../../domain/user';
 
-export async function fetchUserData(token: { accessToken: string }): Promise<IUser> {
+export async function getUserData(token: { accessToken: string }): Promise<IUser> {
   const response = await fetch('https://api.github.com/user', {
     headers: {
       Authorization: `Bearer ${token.accessToken}`,

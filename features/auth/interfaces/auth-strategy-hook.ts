@@ -2,7 +2,7 @@ import type { AppContextType } from '@/hooks/useAppContext/types';
 import type { IUser } from '../domain/user';
 
 interface AuthStrategyParams {
-  config: AppContextType;
+  config: AppContextType['config'];
   setUser: (user: IUser) => void;
 }
 
