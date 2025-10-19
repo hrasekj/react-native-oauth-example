@@ -101,6 +101,5 @@ function Button({ className, variant, size, ...props }: ButtonProps) {
   );
 }
 
-export default Button;
-export { buttonTextVariants, buttonVariants };
+export { Button, buttonTextVariants, buttonVariants };
 export type { ButtonProps };
