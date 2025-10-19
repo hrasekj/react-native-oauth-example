@@ -2,26 +2,31 @@ import { useColorScheme } from 'nativewind';
 import { Image, Platform, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { AuthProvider, type AuthStrategy } from '../domain/auth';
+
+type Props = {
+  onPress: (type: AuthStrategy) => void;
+};
 
 const SOCIAL_CONNECTION_STRATEGIES = [
+  // {
+  //   type: AuthProvider.Apple,
+  //   source: { uri: 'https://img.clerk.com/static/apple.png?width=160' },
+  //   useTint: true,
+  // },
+  // {
+  //   type: AuthProvider.Google,
+  //   source: { uri: 'https://img.clerk.com/static/google.png?width=160' },
+  //   useTint: false,
+  // },
   {
-    type: 'oauth_apple',
-    source: { uri: 'https://img.clerk.com/static/apple.png?width=160' },
-    useTint: true,
-  },
-  {
-    type: 'oauth_google',
-    source: { uri: 'https://img.clerk.com/static/google.png?width=160' },
-    useTint: false,
-  },
-  {
-    type: 'oauth_github',
+    type: AuthProvider.Github,
     source: { uri: 'https://img.clerk.com/static/github.png?width=160' },
     useTint: true,
   },
 ];
 
-export function SocialConnections() {
+export function SocialConnections({ onPress }: Props) {
   const { colorScheme } = useColorScheme();
 
   return (
@@ -33,9 +38,7 @@ export function SocialConnections() {
             variant="outline"
             size="sm"
             className="sm:flex-1"
-            onPress={() => {
-              // TODO: Authenticate with social provider and navigate to protected screen if successful
-            }}
+            onPress={() => onPress(strategy)}
           >
             <Image
               className={cn('size-4', strategy.useTint && Platform.select({ web: 'dark:invert' }))}

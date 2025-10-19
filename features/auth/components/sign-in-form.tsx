@@ -1,24 +1,52 @@
-import { useId, useRef } from 'react';
+import * as WebBrowser from 'expo-web-browser';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Pressable, type TextInput, View } from 'react-native';
-import { SocialConnections } from '@/components/social-connections';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
+import { useAppContext } from '@/hooks/useAppContext';
+import { AuthProvider, type AuthStrategy } from '../domain/auth';
+import type { IUser } from '../domain/user';
+import { useGithubAuth } from '../hooks/useGithubAuth';
+import { SocialConnections } from './social-connections';
+
+WebBrowser.maybeCompleteAuthSession();
 
 export function SignInForm() {
+  const config = useAppContext();
+  const [_, setUser] = useState<IUser | null>(null);
+  const { promptAuthAsync: githubAuthAsync } = useGithubAuth(config, setUser);
+
   const passwordInputRef = useRef<TextInput>(null);
 
   const emailId = useId();
   const passwordId = useId();
 
+  useEffect(() => {
+    WebBrowser.warmUpAsync();
+    // setAuthError(null);
+
+    return () => {
+      WebBrowser.coolDownAsync();
+    };
+  }, []);
+
+  function handleSocialLogin({ type }: AuthStrategy) {
+    const strategies: Record<AuthProvider, () => Promise<void>> = {
+      [AuthProvider.Github]: githubAuthAsync,
+    };
+
+    strategies[type]();
+  }
+
   function onEmailSubmitEditing() {
     passwordInputRef.current?.focus();
   }
 
-  function onSubmit() {
+  function onFormSubmit() {
     // TODO: Submit form and navigate to protected screen if successful
   }
 
@@ -65,29 +93,31 @@ export function SignInForm() {
                 id={passwordId}
                 secureTextEntry
                 returnKeyType="send"
-                onSubmitEditing={onSubmit}
+                onSubmitEditing={onFormSubmit}
               />
             </View>
-            <Button className="w-full" onPress={onSubmit}>
+            <Button className="w-full" onPress={onFormSubmit}>
               <Text>Continue</Text>
             </Button>
           </View>
-          <Text className="text-center text-sm">
-            Don&apos;t have an account?{' '}
-            <Pressable
-              onPress={() => {
-                // TODO: Navigate to sign up screen
-              }}
-            >
-              <Text className="text-sm underline underline-offset-4">Sign up</Text>
-            </Pressable>
-          </Text>
+          <View className="flex flex-1 items-center">
+            <Text className="text-center text-sm">
+              Don&apos;t have an account?{' '}
+              <Pressable
+                onPress={() => {
+                  // TODO: Navigate to sign up screen
+                }}
+              >
+                <Text className="text-sm underline underline-offset-4">Sign up</Text>
+              </Pressable>
+            </Text>
+          </View>
           <View className="flex-row items-center">
             <Separator className="flex-1" />
             <Text className="text-muted-foreground px-4 text-sm">or</Text>
             <Separator className="flex-1" />
           </View>
-          <SocialConnections />
+          <SocialConnections onPress={handleSocialLogin} />
         </CardContent>
       </Card>
     </View>
