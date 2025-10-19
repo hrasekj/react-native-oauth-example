@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 const textVariants = cva(cn('text-foreground text-base', Platform.select({ web: 'select-text' })), {
   variants: {
     variant: {
-      default: 'color-primary',
+      default: '',
       h1: cn(
         'text-center text-4xl font-extrabold tracking-tight',
         Platform.select({ web: 'scroll-m-20 text-balance' }),
