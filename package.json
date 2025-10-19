@@ -6,7 +6,9 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "code:check": "biome check .",
+    "code:fix": "biome check --write ."
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -29,6 +31,7 @@
     "react-native-web": "~0.21.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.2.6",
     "@types/react": "~19.1.0",
     "react-test-renderer": "19.1.0",
     "typescript": "~5.9.2"

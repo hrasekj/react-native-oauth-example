@@ -1,0 +1,102 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.2.6/schema.json",
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**", "!.expo"]
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": false, // for some reason when set to true, it ignores everything
+    "defaultBranch": "master"
+  },
+  "formatter": {
+    "enabled": true,
+    "formatWithErrors": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "correctness": {
+        "noUnusedImports": {
+          "level": "error",
+          "fix": "none",
+          "options": {}
+        },
+        "noUnusedVariables": {
+          "level": "error",
+          "fix": "none",
+          "options": {}
+        }
+      },
+      "suspicious": {
+        "noConsole": "error"
+      },
+      "style": {
+        "useImportType": "error",
+        "useNodejsImportProtocol": {
+          "level": "error",
+          // This rule have unsafe fix by default.
+          // When set to "safe", it will fix the import protocol on save.
+          "fix": "safe",
+          "options": {}
+        },
+        "noNegationElse": "warn",
+        "useCollapsedElseIf": "warn",
+        "useConsistentArrayType": "warn",
+        "useShorthandAssign": "warn",
+        "noYodaExpression": "warn"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always"
+    },
+    "jsxRuntime": "reactClassic"
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.test.ts", "**/test.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          },
+          "style": {
+            "noNonNullAssertion": "off"
+          }
+        }
+      }
+    },
+    {
+      // GraphQL resolvers must not use import type, because of type-graphql and
+      // reflection-metadata. When `import type` is used, type-graphql will not
+      // be able to reflect the type information and Apollo server will not start.
+      "includes": ["**/*Resolver.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useImportType": {
+              "level": "warn",
+              "fix": "none",
+              "options": {}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
